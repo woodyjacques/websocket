@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat WebSocket</title>
+  <style>
+    body { font-family: system-ui; background: #111; color: #eee; display: flex; justify-content: center; padding: 40px; }
+    .chat { width: 360px; }
+    #mensajes { list-style: none; height: 400px; overflow-y: auto; background: #1c1c1c; border-radius: 12px; padding: 12px; }
+    #mensajes li { background: #2a2a2a; margin: 6px 0; padding: 8px 12px; border-radius: 10px; }
+    form { display: flex; gap: 8px; margin-top: 12px; }
+    input { flex: 1; padding: 10px; border-radius: 8px; border: none; }
+    button { padding: 10px 16px; border-radius: 8px; border: none; background: #eee; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="chat">
+    <h2>Chat en tiempo real</h2>
+    <ul id="mensajes"></ul>
+    <form id="form">
+      <input id="texto" placeholder="Escribe un mensaje" autocomplete="off">
+      <button>Enviar</button>
+    </form>
+  </div>
+
+  <script>
+    const ws = new WebSocket("ws://localhost:3000");
+
+    ws.onmessage = (e) => {
+      const li = document.createElement("li");
+      li.textContent = e.data;
+      mensajes.appendChild(li);
+      mensajes.scrollTop = mensajes.scrollHeight;
+    };
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      if (!texto.value) return;
+      ws.send(texto.value);
+      texto.value = "";
+    };
+  </script>
+</body>
+</html>
